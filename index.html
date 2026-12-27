@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Pixelify+Sans:wght@400;600&family=Silkscreen&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=9">
+<link rel="stylesheet" href="css/site.css?v=10">
 </head>
 <body data-dunya="kagit">
 <a class="atla" href="#oyun">İçeriğe geç</a>
@@ -192,8 +192,7 @@
     <button class="makine-btn" type="button" aria-label="Daktiloya dokun, oyun bölümüne geç"></button>
 
     <div id="dunya" aria-hidden="true">
-      <canvas width="160" height="90"></canvas>
-      <p class="dunya-baslik">OYUN</p>
+      <canvas></canvas>
     </div>
   </div>
 </section>
@@ -201,13 +200,12 @@
 <section id="oyun" aria-labelledby="oyun-baslik">
   <!-- geçişin son karesiyle aynı: geçiş bitince sayfa fark ettirmeden buraya atlar -->
   <div class="oyun-kapak" aria-hidden="true">
-    <canvas width="160" height="90"></canvas>
-    <p class="dunya-baslik">OYUN</p>
+    <canvas></canvas>
   </div>
   <div class="icerik oyun-icerik">
     <h2 id="oyun-baslik">Oyun</h2>
     <article class="pano">
-      <video class="oyun-afis" controls playsinline preload="metadata" width="1280" height="720" poster="gorseller/oyun/kapak.webp" aria-label="Tamga: Bozkırın Varisi tanıtım filmi, 45 saniye: ilk prototipten bugünkü oyuna"><source src="gorseller/oyun/tanitim-2.mp4" type="video/mp4"></video>
+      <video class="oyun-afis" controls playsinline preload="metadata" width="1280" height="720" poster="gorseller/oyun/film-kapak.webp" aria-label="Tamga: Bozkırın Varisi tanıtım filmi, 45 saniye: ilk prototipten bugünkü oyuna"><source src="gorseller/oyun/tanitim-2.mp4" type="video/mp4"></video>
       <p class="ust-etiket">Proje 01 · devam ediyor</p>
       <h3>Tamga: Bozkırın Varisi</h3>
       <p>Türk mitolojisinden beslenen, mobil için tasarlanan piksel grafikli bir aksiyon oyunu.</p>
@@ -389,7 +387,8 @@
 
 <div class="donus-perde" aria-hidden="true"></div>
 
-<script src="js/gecis.js?v=9"></script>
-<script src="js/foto.js?v=9"></script>
+<script src="js/kapak.js?v=10"></script>
+<script src="js/gecis.js?v=10"></script>
+<script src="js/foto.js?v=10"></script>
 </body>
 </html>

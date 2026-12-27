@@ -23,48 +23,6 @@
     return e;
   }
 
-  // ---------- piksel manzara (oyunun paleti) ----------
-  function manzara(cv) {
-    var c = cv.getContext('2d'), W = 160, H = 90, tohum = 7;
-    function rnd() { tohum = (tohum * 16807) % 2147483647; return tohum / 2147483647; }
-    var gok = ['#1e1a2a', '#3b3346', '#7a1f1a', '#c4402a', '#f07a2e', '#ffc94a'];
-    var bant = 9;
-    for (var y = 0; y < 60; y++) {
-      var i = Math.min(gok.length - 1, Math.floor(y / bant));
-      for (var x = 0; x < W; x++) {
-        var sinir = (y % bant) === bant - 1 && (x + y) % 2 === 0 && i < gok.length - 1;
-        c.fillStyle = sinir ? gok[i + 1] : gok[i];
-        c.fillRect(x, y, 1, 1);
-      }
-    }
-    // güneş
-    for (var gy = -11; gy <= 11; gy++) for (var gx = -11; gx <= 11; gx++) {
-      var d = Math.sqrt(gx * gx + gy * gy);
-      if (d <= 11) { c.fillStyle = d > 9 ? '#ffc94a' : '#fff1b0'; c.fillRect(84 + gx, 50 + gy, 1, 1); }
-    }
-    // uzak dağlar
-    var h = 52;
-    for (var x2 = 0; x2 < W; x2++) {
-      h += (rnd() - 0.5) * 2.4; h = Math.max(46, Math.min(58, h));
-      c.fillStyle = '#3b3346'; c.fillRect(x2, Math.round(h), 1, 70 - Math.round(h));
-    }
-    // kurgan ve balbal
-    for (var kx = 18; kx < 62; kx++) {
-      var kh = Math.round(Math.sqrt(Math.max(0, 1 - Math.pow((kx - 40) / 22, 2))) * 9);
-      c.fillStyle = '#3e2a1c'; c.fillRect(kx, 64 - kh, 1, kh + 2);
-    }
-    c.fillStyle = '#6b6175'; c.fillRect(39, 51, 3, 5); c.fillRect(40, 50, 1, 1);
-    // zemin
-    c.fillStyle = '#6e4a2c'; c.fillRect(0, 64, W, 26);
-    c.fillStyle = '#3e2a1c'; c.fillRect(0, 82, W, 8);
-    for (var o = 0; o < 140; o++) {
-      var ox = Math.floor(rnd() * W), oy = 65 + Math.floor(rnd() * 17);
-      c.fillStyle = rnd() > 0.5 ? '#a5793f' : '#d9b86a';
-      c.fillRect(ox, oy, 1, 1); c.fillRect(ox, oy - 1, 1, 1);
-    }
-  }
-  document.querySelectorAll('#dunya canvas, .oyun-kapak canvas').forEach(manzara);
-
   // ---------- daktilo kolları ve devre yolları ----------
   // C: yazı noktası; kollar buradan yelpaze gibi açılır. Yarıçaplar: yuva 66-86, kol 86-212, kafa 212-226, keçe 204-230.
   var C = { x: 300, y: 555 }, N = 46, YARI = 34, KAFA = 219;
@@ -165,7 +123,6 @@
   var pbYazi = document.getElementById('pb-yazi');
   var pbParilti = document.getElementById('pb-parilti');
   var dunya = document.getElementById('dunya');
-  var dunyaBaslik = document.querySelector('#dunya .dunya-baslik');
   var yazi = document.querySelector('.kagit-yazi');
   var oyun = document.getElementById('oyun');
   var foto = document.getElementById('foto') || document.getElementById('dijital');
@@ -353,7 +310,6 @@
       var sag = lerp(sr.right - er.right, 0, e), alt = lerp(sr.bottom - er.bottom, 0, e);
       dunya.style.clipPath = 'inset(' + ust + 'px ' + sag + 'px ' + alt + 'px ' + sol + 'px)';
     }
-    dunyaBaslik.style.opacity = ara(p, 0.92, 1);
   }
 
   // ---------- geçişin yönetimi ----------
