@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Tamga: Bozkırın Varisi · demo</title>
+<meta name="description" content="Tamga: Bozkırın Varisi oyununun ilk bölümü, tarayıcıda.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root { --kontur: #0b0a12; --gece: #1e1a2a; --altin: #ffc94a; --turuncu: #f07a2e; --kemik: #f4f1e8; --soluk: #a79fae; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--kontur); overflow: hidden; touch-action: none; }
+body { color: var(--kemik); font: 18px/1.5 'Pixelify Sans', monospace; }
+#canvas { display: block; position: absolute; inset: 0; outline: none; }
+#yukle {
+  position: absolute; inset: 0; z-index: 2; display: grid; place-content: end center; justify-items: center; gap: 12px; padding: 20px 20px 5vh; text-align: center;
+  background: linear-gradient(rgba(11,10,18,0) 45%, rgba(11,10,18,.94) 78%), var(--gece) url(../gorseller/oyun/kapak.webp) center / cover; image-rendering: pixelated;
+}
+#yukle[hidden], #cevir { display: none; }
+h1 { margin: 0; font: 400 clamp(20px, 4vw, 34px) 'Silkscreen', monospace; color: var(--altin); text-shadow: 3px 3px 0 var(--kontur); text-transform: uppercase; }
+#yukle h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+p { margin: 0; max-width: 60ch; }
+.cubuk { width: min(420px, 80vw); height: 22px; padding: 3px; background: var(--kontur); border: 3px solid var(--turuncu); }
+.cubuk i { display: block; width: 0; height: 100%; background: var(--altin); }
+.tuslar { color: #c9c2cf; font-size: 16px; }
+.tuslar b { color: var(--kemik); font-weight: 400; }
+.fare { display: inline; } .parmak { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .fare { display: none; } .parmak { display: inline; }
+}
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  #cevir { display: grid; place-content: center; gap: 12px; position: absolute; inset: 0; z-index: 3; padding: 24px; text-align: center; background: var(--gece); }
+}
+a { color: var(--altin); }
+a:focus-visible { outline: 3px solid var(--altin); outline-offset: 3px; }
+</style>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Tarayıcın bu oyunu açamıyor.</canvas>
+<div id="yukle">
+  <h1>Tamga: Bozkırın Varisi</h1>
+  <p id="durum" role="status">Demo yükleniyor…</p>
+  <div class="cubuk" id="cubuk" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Yükleme"><i></i></div>
+  <p class="tuslar"><span class="fare"><b>WASD</b> yürü · <b>oklar</b> ya da <b>fareyle sürükle</b> vur · <b>Boşluk</b> kaçın<br><b>E</b> kalkan · <b>Q</b> hamle · <b>R</b> dönen kılıç · <b>Esc</b> duraklat</span><span class="parmak">Solda parmağını sürükle, yürü. Sağda kaydır, o yöne vur; dokun, kaçın.</span></p>
+  <p><a href="../index.html#oyun">Siteye dön</a></p>
+</div>
+<div id="cevir"><h1>Telefonunu yan çevir</h1><p>Oyun yatay ekranda oynanıyor.</p><p><a href="../index.html#oyun">Siteye dön</a></p></div>
+<script>
+// iki ekran kartı olan bilgisayarda güçlü olanı iste
+(function () {
+  var asil = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (tur, secenek) {
+    if (tur === 'webgl2') secenek = Object.assign({}, secenek, { powerPreference: 'high-performance' });
+    return asil.call(this, tur, secenek);
+  };
+})();
+</script>
+<script src="index.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ayar = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":18896708,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, eksikIs = false;
+  var yukle = document.getElementById('yukle'), durum = document.getElementById('durum'), cubuk = document.getElementById('cubuk');
+  function hata(m) { durum.textContent = m; cubuk.style.display = 'none'; }
+  var eksik = Engine.getMissingFeatures({ threads: eksikIs });
+  if (eksik.length) { hata('Tarayıcın bu demoyu açamıyor. Güncel bir Chrome, Edge ya da Firefox dene.'); return; }
+  new Engine(ayar).startGame({
+    onProgress: function (simdi, toplam) {
+      if (!(simdi > 0 && toplam > 0)) return;
+      var y = Math.min(100, Math.round(simdi / toplam * 100));
+      cubuk.firstElementChild.style.width = y + '%'; cubuk.setAttribute('aria-valuenow', y);
+      durum.textContent = y < 100 ? 'Demo yükleniyor… %' + y : 'Açılıyor…';
+    }
+  }).then(function () { yukle.hidden = true; document.getElementById('canvas').focus(); },
+          function (e) { console.error(e); hata('Demo açılamadı. Sayfayı yenileyip yeniden dene.'); });
+})();
+</script>
+</body>
+</html>
+
