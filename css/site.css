@@ -156,7 +156,8 @@ html.kilitli, html.kilitli body { overflow: hidden; overscroll-behavior: none; }
 .pano dd { margin: 0; }
 .oyun-afis, .ekranlar a { display: block; border: 4px solid var(--o-kontur); }
 .oyun-afis { margin-bottom: 16px; }
-.oyun-afis img, .ekranlar img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.oyun-afis { width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--o-kontur); }
+.ekranlar img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .oyun-afis:focus-visible, .ekranlar a:focus-visible { outline: 3px solid var(--o-altin); outline-offset: 3px; }
 .ekranlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0 24px; }
 .ekranlar figure { margin: 0; }
