@@ -63,7 +63,7 @@
 }
 .yazi-ana .demo-bag:hover { text-decoration: underline; text-underline-offset: 4px; }
 .yazi-ana .demo-bag:focus-visible { outline: 3px solid var(--damga); outline-offset: 3px; }
-.geri { margin-top: 48px; }
+.yazi-ana .geri { margin: 48px auto 0; }
 .geri a { display: inline-flex; align-items: center; min-height: 44px; }
 .yazi-sayfasi .alt { color: var(--ikincil); }
 
