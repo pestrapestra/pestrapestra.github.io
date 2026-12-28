@@ -101,7 +101,7 @@ html.kilitli, html.kilitli body { overflow: hidden; overscroll-behavior: none; }
   position: absolute; left: 50%; top: 60vh; z-index: 2; will-change: transform;
   width: min(520px, 86vw); transform: translateX(-50%);
   font-family: 'Special Elite', monospace; color: var(--baslik);
-  font-size: clamp(20px, 3vw, 28px); line-height: 1.55;
+  font-size: clamp(20px, min(3vw, 3.1vh), 28px); line-height: 1.55;   /* alçak ekranda altı satır da sığsın */
 }
 .kagit-yazi p { margin: 0; min-height: 1.55em; }
 .kagit-yazi .imza { padding-left: 45%; }
