@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Melih · deneme</title>
-<meta name="description" content="Melih'in portfolyosu: oyun, dijital ve analog fotoğraf. Geçiş denemesi.">
+<title>Melih · oyun ve fotoğraf</title>
+<meta name="description" content="Melih'in portfolyosu: oyun, dijital ve analog fotoğraf.">
+<link rel="icon" type="image/png" href="gorseller/simge-64.png">
+<link rel="apple-touch-icon" href="gorseller/simge-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Pixelify+Sans:wght@400;600&family=Silkscreen&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=11">
+<link rel="stylesheet" href="css/site.css?v=12">
 </head>
 <body data-dunya="kagit">
 <a class="atla" href="#oyun">İçeriğe geç</a>
@@ -206,6 +208,8 @@
     <h2 id="oyun-baslik">Oyun</h2>
     <article class="pano">
       <video class="oyun-afis" controls playsinline preload="metadata" width="1280" height="720" poster="gorseller/oyun/film-kapak.webp" aria-label="Tamga: Bozkırın Varisi tanıtım filmi, 45 saniye: ilk prototipten bugünkü oyuna"><source src="gorseller/oyun/tanitim-2.mp4" type="video/mp4"></video>
+      <a class="piksel-dugme demo-dugme" href="demo/"><img src="gorseller/simge-64.png" width="40" height="40" alt="">Demoyu oyna · 1. bölüm</a>
+      <p class="demo-not">Tarayıcıda açılır, bir şey kurmazsın. İlk açılışta yaklaşık 25 MB iner; bilgisayarda klavye ve fareyle daha rahat.</p>
       <p class="ust-etiket">Proje 01 · devam ediyor</p>
       <h3>Tamga: Bozkırın Varisi</h3>
       <p>Türk mitolojisinden beslenen, mobil için tasarlanan piksel grafikli bir aksiyon oyunu.</p>
@@ -236,8 +240,6 @@
           <figcaption>Koyunların arasında</figcaption>
         </figure>
       </div>
-      <a class="piksel-dugme" href="demo/">Demoyu oyna · 1. bölüm</a>
-      <p class="demo-not">Tarayıcıda açılır, bir şey kurmazsın. İlk açılışta yaklaşık 25 MB iner; bilgisayarda klavye ve fareyle daha rahat.</p>
     </article>
   </div>
 </section>
@@ -260,7 +262,9 @@
 
       <div class="galeri-bolum" id="galeri-dijital" hidden>
         <h3>Dijital</h3>
-        <div class="suzgec" role="group" aria-label="Konuya göre süz">
+        <p class="galeri-not">Kart dolu, ayıklaması sürüyor. Fotoğraflar yakında burada.</p>
+        <!-- ilk fotoğraf eklenince: üstteki notu sil, süzgeçten hidden'ı kaldır -->
+        <div class="suzgec" hidden role="group" aria-label="Konuya göre süz">
           <button type="button" aria-pressed="true" data-tur="hepsi">Hepsi</button>
           <button type="button" aria-pressed="false" data-tur="gezi">Gezi</button>
           <button type="button" aria-pressed="false" data-tur="sokak">Sokak</button>
@@ -270,14 +274,7 @@
           Yeni fotoğraf: görseli gorseller/dijital/ klasörüne koy, aşağıya bir <figure> ekle.
           <figure data-tur="sokak"><img src="gorseller/dijital/kadikoy.webp" alt="Ne görünüyor, kısaca" loading="lazy"><figcaption>Kadıköy, 2025</figcaption></figure>
         -->
-        <div class="dijital-izgara">
-          <figure data-tur="gezi" class="yer-tutucu"><div></div><figcaption>gezi · 01</figcaption></figure>
-          <figure data-tur="sokak" class="yer-tutucu"><div></div><figcaption>sokak · 01</figcaption></figure>
-          <figure data-tur="portre" class="yer-tutucu"><div></div><figcaption>portre · 01</figcaption></figure>
-          <figure data-tur="gezi" class="yer-tutucu"><div></div><figcaption>gezi · 02</figcaption></figure>
-          <figure data-tur="sokak" class="yer-tutucu"><div></div><figcaption>sokak · 02</figcaption></figure>
-          <figure data-tur="portre" class="yer-tutucu"><div></div><figcaption>portre · 02</figcaption></figure>
-        </div>
+        <div class="dijital-izgara"></div>
       </div>
 
       <div class="galeri-bolum" id="galeri-analog" hidden>
