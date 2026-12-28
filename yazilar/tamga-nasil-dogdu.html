@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamga nasıl doğdu · Melih</title>
+<meta name="description" content="Tamga: Bozkırın Varisi'nin fikirden oynanan prototipe uzanan altı haftası, yapay zekâ ajanları ve hatalarıyla.">
+<meta property="og:title" content="Tamga nasıl doğdu · Melih">
+<meta property="og:image" content="../gorseller/oyun/kapak.webp">
+<link rel="icon" type="image/png" href="../gorseller/simge-64.png">
+<link rel="apple-touch-icon" href="../gorseller/simge-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=13">
+<link rel="stylesheet" href="../css/yazi.css?v=1">
+</head>
+<body data-dunya="kagit" class="yazi-sayfasi">
+<a class="atla" href="#yazi">İçeriğe geç</a>
+
+<nav class="ust" aria-label="Ana menü">
+  <div class="ad-kutu">
+    <a class="ad" href="../index.html">Melih</a>
+    <a class="sekme" href="../yazilar.html">Blog ve inceleme yazıları</a>
+  </div>
+  <div class="baglantilar">
+    <a href="../index.html#oyun">Oyun</a>
+    <a href="../index.html#foto">Fotoğraf</a>
+  </div>
+</nav>
+
+<main id="yazi" class="yazi-ana">
+<article>
+  <header>
+    <h1>Tamga nasıl doğdu: bir fikir, birkaç yapay zekâ ajanı ve bol hata</h1>
+    <p class="kunye">Blog · <time datetime="2026-12-28">28 Aralık 2026</time> · okuma süresi: 5 dakika</p>
+  </header>
+
+  <figure class="foto">
+    <img src="../gorseller/oyun/kapak.webp" width="1440" height="810" alt="Tamga: Bozkırın Varisi kapağı: gün batımında atlı bir savaşçı, balballar ve gökte dev bir kurt başı">
+  </figure>
+
+  <p>13 Kasım'da elimde bir oyun yoktu, bir cümle vardı: parmağını hangi yöne kaydırırsan kılıç o yöne savrulsun. Bugün Tamga: Bozkırın Varisi üç bölümlük, oynanan bir prototip. Kodu ben yazmadım, yapay zekâ ajanları yazdı. Ben fikri verdim, kararları aldım, oynadım ve beğenmediğimi geri çevirdim. Bu yazı o altı haftanın hikâyesi, hataları da içinde.</p>
+
+  <h2>Fikir nereden çıktı</h2>
+  <p>Başlangıç noktam Cardinal Quest 2 oldu. Piksel grafikli, sıra tabanlı bir zindan oyunu, iOS'tan da kaldırılmış. Havasını istiyordum ama sıra beklemek istemiyordum. Savaşın gerçek zamanlı olması gerekiyordu.</p>
+  <p>İkinci parça Mount &amp; Blade'den geldi: vuruşun bir yönü olsun. Telefonda bunun karşılığı parmak hareketi. Sol başparmak yürütür, sağ başparmak keser.</p>
+  <p>Üçüncü parça tema. Klasik şövalye ve ejderha yerine Türk mitolojisini ve Dede Korkut'u seçtim. Hikâyede bir bey çocuğu seferdeyken babasının hastalandığını öğreniyor ve eve dönmeye çalışıyor. Yolunda itbaraklar, Gulyabani ve Tepegöz var.</p>
+  <p>Aklımda altı sınıf vardı. Hepsini bırakıp tek sınıfla, kılıç ustasıyla başladım. Kılıç iyi hissettirmezse gerisinin bir anlamı yoktu.</p>
+
+  <h2>İlk gün: kahverengi bir dikdörtgen</h2>
+  <p>İlk prototip aynı gün çalıştı. Boş bir zemin, birkaç küçük figür, üç yuvarlak düğme. Çirkindi ama kılıç savruluyordu.</p>
+  <p>Oynayınca sorunlar hemen çıktı. Yalnız dört yöne vurabiliyordum. Düşmanlar üstüme gelip tek bir yığına dönüşüyordu. Çözüm için Pac-Man'i örnek verdim: hayaletlerin hepsi aynı anda üstüne gelmez. Şimdi düşmanların biri düz gelir, biri arkana dolanır, biri uzakta sırasını bekler.</p>
+
+  <div class="uclu" role="group" aria-labelledby="uclu-baslik">
+    <p class="uclu-baslik" id="uclu-baslik">Aynı oda, üç tarih: Kuru Dere</p>
+    <figure class="foto">
+      <a href="../gorseller/yazi/oda-1.webp"><img src="../gorseller/yazi/oda-1.webp" width="960" height="540" loading="lazy" alt="Kuru Dere'nin ilk prototipi: düz kahverengi zemin, birkaç küçük figür ve üç yuvarlak düğme"></a>
+      <figcaption>13 Kasım · ilk prototip</figcaption>
+    </figure>
+    <figure class="foto">
+      <a href="../gorseller/yazi/oda-2.webp"><img src="../gorseller/yazi/oda-2.webp" width="960" height="540" loading="lazy" alt="İki gün sonra Kuru Dere: çizilmiş dere yatağı, taşlar, düşmanlar ve simgeli düğmeler"></a>
+      <figcaption>15 Kasım · iki gün sonra</figcaption>
+    </figure>
+    <figure class="foto">
+      <a href="../gorseller/yazi/oda-3.webp"><img src="../gorseller/yazi/oda-3.webp" width="960" height="540" loading="lazy" alt="Kuru Dere'nin bugünkü hâli: çalılar, kuru otlar, taş yığını ve ayrıntılı kahraman"></a>
+      <figcaption>27 Aralık · bugünkü hâli</figcaption>
+    </figure>
+  </div>
+
+  <h2>Ajan şemam önceden nasıldı</h2>
+  <p>Ajan dediğim şey, bir iş verdiğinde dosyaları açan, yazan ve deneyen yapay zekâ. Benim konuştuğum ajanın adı Pestra. İlk düzen kısaca şuydu:</p>
+
+  <figure class="sema once">
+    <figcaption>Önce · 13 Kasım</figcaption>
+    <ol class="akis">
+      <li class="kutu ben">Ben</li>
+      <li class="ok" aria-hidden="true">↓</li>
+      <li class="kutu">Pestra</li>
+      <li class="ok" aria-hidden="true">↓</li>
+      <li class="kutu">Opus ajanları: kod, çizim, tasarım, hepsi</li>
+      <li class="ok" aria-hidden="true">↓</li>
+      <li class="kutu">Bot: bölüm bitiyor mu?</li>
+      <li class="ok" aria-hidden="true">↓</li>
+      <li class="kutu">Oyun</li>
+    </ol>
+    <p class="dipnot">Asıl ölçü, botun bölümü bitirmesiydi.</p>
+  </figure>
+
+  <p>Kod işi aynı gün başka bir modele, Sonnet'e geçti ama mantık aynı kaldı: yaz, botla dene, devam et. Hızlıydı. Sonra dört hata bana bunun neden yetmediğini gösterdi.</p>
+
+  <h2>Dört hata, dört ders</h2>
+
+  <h3>1. Bot bitirdi, ben bitiremedim.</h3>
+  <p>Testlerde her şey yeşildi. 19 Kasım'da oturup kendim oynadım ve birinci bölümü bitiremedim. Can yenileyecek yer yoktu. Bot neredeyse hiç hasar almadığı için bunu fark etmemişti.</p>
+  <p class="ders">Ders: Testin geçmesi oyunun oynandığı anlamına gelmiyor. Artık kırılan testilerden can çıkabiliyor. Acemi gibi oynayan bir bot da var.</p>
+
+  <h3>2. Çitlerin yerinde kapılar vardı.</h3>
+  <p>Aynı gün ajanlar ayrı kopyalarda çalışıp işlerini birleştirdi. Oyunu açtım: çit yerine kapı, taş yerine hedef tahtası çiziliyordu. Yazdığım mesaj "oyunu tamamen bozmuşsun" oldu. Kod doğruydu, ana kopya eski resim dosyasını kullanıyordu.</p>
+  <p class="ders">Ders: Tek başına çalışan parçalar birleşince bozulabiliyor. Son bakış birleşmiş oyunda olmalı. Oyun artık her açılışta resimlerini yeniliyor.</p>
+
+  <h3>3. Kahraman haritanın dışına çıktı.</h3>
+  <p>Yapay zekâ oyuncular 21 oyun oynadı, kimse bir şey görmedi. Sonra rastgele tuşlara basan basit bir robot yaptırdım. Robot, köşede hamle yapınca kahramanın duvardan geçip haritanın dışında kaldığını buldu. Bunun için yazılan test 774 hatalı durum saydı. Düzeltmeden sonra sıfır.</p>
+  <p class="ders">Ders: Mantıklı oynayan biri bazı hataları hiç görmüyor. Rastgele basan da lazım.</p>
+
+  <h3>4. Sekiz oyuncudan yedisi yanlış odadaydı.</h3>
+  <p>25 Aralık gecesi sekiz ajan aynı anda oyunu denedi. Oda adı yanlış okunduğu için yedisi başka odaya girdi. Harcanan 2 milyon tokenın 1,8 milyonu boşa gitti.</p>
+  <p class="ders">Ders: Önce bir taneyle dene, doğruysa çoğalt.</p>
+
+  <h2>Şimdiki şema</h2>
+
+  <figure class="sema simdi">
+    <figcaption>Şimdi · Aralık</figcaption>
+    <ol class="akis">
+      <li class="kutu ben">Ben — fikir, karar, oynama</li>
+      <li class="ok" aria-hidden="true">↓</li>
+      <li class="kutu">Pestra — planlar, dağıtır, denetler</li>
+      <li class="ok" aria-hidden="true">↓</li>
+      <li class="uzman-satiri">
+        <ul class="uzmanlar">
+          <li class="kutu"><strong>Opus</strong><span class="gizli"> — </span><span>hikâye, oda ve boss tasarımı</span></li>
+          <li class="kutu"><strong>Sonnet</strong><span class="gizli"> — </span><span>kod ve testler</span></li>
+          <li class="kutu"><strong>Gemini</strong><span class="gizli"> — </span><span>çizim, oyunu oynayıp rapor</span></li>
+          <li class="kutu"><strong>Robot ve botlar</strong><span class="gizli"> — </span><span>rastgele basar, dengeyi ölçer</span></li>
+        </ul>
+      </li>
+      <li class="ok" aria-hidden="true">↓</li>
+      <li class="kutu kapi">Kapı — bütün testler geçecek, kodu yazan kendi işini onaylamayacak</li>
+      <li class="ok" aria-hidden="true">↓</li>
+      <li class="kutu">Oyun</li>
+    </ol>
+    <p class="donus"><span aria-hidden="true">↺ </span>Oynarken F8'e basıp not bırakıyorum, not en başa dönüyor.</p>
+  </figure>
+
+  <p>En büyük fark uzmanlık. Hikâye ve boss tasarımı bir modelde, kod başka modelde, çizim başka modelde. Kodu yazan ajan kendi işine onay veremiyor.</p>
+  <p>İkinci fark hafıza. Ajanlar bir sohbetten ötekine geçince unutuyor. Bu yüzden her karar, her hata ve kaldığımız yer dosyalara yazılıyor. Hata defterinde 270'ten fazla kayıt var, 83'ü hâlâ açık.</p>
+  <p>Üçüncüsü benim en sevdiğim: F8. Oynarken bir şey gözüme batınca basıp iki kelime yazıyorum. Oyun ekran görüntüsünü, odayı ve düşmanların yerini de kaydediyor. Ajan neye baktığımı tahmin etmek zorunda kalmıyor.</p>
+
+  <h2>Çizimler ve geri çevirdiklerim</h2>
+
+  <figure class="foto">
+    <img src="../gorseller/yazi/portre.webp" width="1344" height="756" loading="lazy" alt="Kalpaklı erkek kahramanın yeşil zemin üzerinde sekiz farklı yüz ifadesi">
+    <figcaption>Kahramanın yüz ifadeleri, oyuna girmeden önceki ham çizim. Yeşil zemin sonradan siliniyor.</figcaption>
+  </figure>
+
+  <p>Karakterler başta kodla çiziliyordu. Aralık'ta Gemini'ye geçtik. Oyunun gözüme en çok çarpan değişimi bu oldu ama ilk gelen her şeyi almadım. Kahramanın ilk yüzü çocuksuydu, geri çevirdim. Şimdi erkek ve kadın için dörder görünüm var.</p>
+  <p>Haritada da aynısı oldu. Üçüncü bölümün odaları cetvelle çizilmiş gibiydi. "Doğal dursun" dedim, kenarlar oyuldu, yollar kıvrıldı.</p>
+
+  <figure class="foto">
+    <img src="../gorseller/yazi/harita.webp" width="1000" height="880" loading="lazy" alt="Üçüncü bölüm haritasının iki hâli: üstte düz kenarlı odalar ve yollar, altta oyuk kenarlı odalar ve kıvrılan yollar">
+    <figcaption>Üçüncü bölümün haritası. Üstte ilk hâli, altta doğal biçimli hâli.</figcaption>
+  </figure>
+
+  <h2>Şu an nerede</h2>
+  <p>14 Kasım'dan 27 Aralık'a 572 kayıt (commit) birikti, 153'ü tek günde, 24 Aralık'ta. Üç bölüm baştan sona bitirilebiliyor.</p>
+
+  <figure class="foto">
+    <img src="../gorseller/oyun/tepegoz.webp" width="1440" height="810" loading="lazy" alt="Oyundan bir kare: üçüncü bölümün sonunda Tepegöz ile karşılaşma">
+    <figcaption>Üçüncü bölümün sonu: Tepegöz.</figcaption>
+  </figure>
+
+  <p>Eksikler de belli. Oyunu telefon için tasarladım ama gerçek telefonda henüz denemedim. Dengenin çoğunu botlar ölçtü, daha çok insanın oynaması lazım.</p>
+  <p>Bu süreçten aklımda kalan şu: ajanlar işi çok hızlandırıyor ama neyin güzel olduğuna karar vermiyor. O kısım hâlâ oturup oynamakla oluyor.</p>
+  <p>Birinci bölümün demosu tarayıcıda açılıyor. Oynarsan neyi beğenmediğini duymak isterim.</p>
+
+  <p><a class="demo-bag" href="../demo/">Demoyu oyna · 1. bölüm</a></p>
+  <p class="kucuk-not">Bu yazıyı da proje kayıtlarımızdan Pestra ile birlikte hazırladık.</p>
+</article>
+<p class="geri"><a href="../yazilar.html">← bütün yazılar</a></p>
+</main>
+
+<footer class="alt">
+  <p><a href="../index.html">← daktiloya dön</a></p>
+</footer>
+</body>
+</html>
