@@ -57,7 +57,11 @@ body {
 .ad-kutu { position: relative; }
 .baglantilar { display: flex; }
 /* sekme adın altına asılır; yer kaplamadığı için dar ekranda bağlantıları itmez */
-.ust .sekme { position: absolute; left: 0; top: 100%; white-space: nowrap; }
+.sekmeler {
+  position: absolute; left: 0; top: 100%; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px;
+  width: max-content; max-width: calc(100vw - 32px); pointer-events: none;
+}
+.ust .sekme { white-space: nowrap; pointer-events: auto; }
 /* adın altında asılı duran dosya sekmesi */
 .ust .sekme {
   min-height: 36px; margin-top: -4px; padding: 0 12px;
